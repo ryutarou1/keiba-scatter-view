@@ -37,6 +37,24 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 @media (min-width: 768px) {
   .panel { width: 320px; border-top: none; border-left: 1px solid #e2e8f0; }
 }
+.apt { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 10px 6px; margin-bottom:10px; }
+.apt h2 { font-size:13px; font-weight:900; }
+.apt .def { font-size:10px; color:#64748b; margin:2px 0 6px; }
+.apt table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.apt th { font-size:10px; color:#64748b; font-weight:700; text-align:right; padding:3px 4px; border-bottom:1px solid #e2e8f0; white-space:nowrap; }
+.apt th:nth-child(-n+2), .apt td:nth-child(-n+2) { text-align:left; }
+.apt td { padding:5px 4px; border-bottom:1px solid #f1f5f9; text-align:right; white-space:nowrap; }
+.apt tr.row { cursor:pointer; }
+.apt tr.row:active { background:#fffbeb; }
+.apt td.name { font-weight:700; max-width:8em; overflow:hidden; text-overflow:ellipsis; }
+.apt .mk-good { color:#dc2626; font-weight:900; }
+.apt .mk-bad { color:#64748b; font-weight:900; }
+.apt .up { color:#dc2626; font-weight:700; }
+.apt .down { color:#2563eb; }
+.apt .muted { color:#cbd5e1; }
+.apt tr.split td { font-size:10px; padding-top:0; text-align:left; white-space:normal; color:#64748b; }
+.apt tr.split td.up { color:#dc2626; font-weight:700; }
+.apt .note { font-size:9px; color:#94a3b8; margin-top:4px; line-height:1.4; }
 .horse-btn {
   display: flex; align-items: center; gap: 10px; width: 100%;
   padding: 10px 14px; margin-bottom: 4px; border: 1px solid #e2e8f0;
@@ -256,6 +274,8 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 </div>
 <script>
 const HORSES = [{"name": "キタノウインクル", "horse_num": "1", "races": []}, {"name": "マーゴットミニョン", "horse_num": "2", "races": []}, {"name": "モドゥットゥイオ", "horse_num": "3", "races": []}, {"name": "スプロケット", "horse_num": "4", "races": []}, {"name": "ダンスチャフト", "horse_num": "5", "races": []}, {"name": "ソノルミネッセンス", "horse_num": "6", "races": []}, {"name": "セラフィムボニータ", "horse_num": "7", "races": []}, {"name": "キョウエイナン", "horse_num": "8", "races": []}, {"name": "サマーグリーン", "horse_num": "9", "races": []}, {"name": "ゼフィール", "horse_num": "10", "races": []}, {"name": "マグノリアキッス", "horse_num": "11", "races": []}, {"name": "シスタリーララ", "horse_num": "12", "races": []}, {"name": "パラダイスイエロー", "horse_num": "13", "races": []}, {"name": "ジュールウールー", "horse_num": "14", "races": []}, {"name": "ブリリアントアイズ", "horse_num": "15", "races": []}, {"name": "ジョアサクリー", "horse_num": "16", "races": []}];
+const APT = [{"idx": 0, "split": null, "name": "キタノウインクル", "horse_num": "1", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 1, "split": null, "name": "マーゴットミニョン", "horse_num": "2", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 2, "split": null, "name": "モドゥットゥイオ", "horse_num": "3", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 3, "split": null, "name": "スプロケット", "horse_num": "4", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 4, "split": null, "name": "ダンスチャフト", "horse_num": "5", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 5, "split": null, "name": "ソノルミネッセンス", "horse_num": "6", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 6, "split": null, "name": "セラフィムボニータ", "horse_num": "7", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 7, "split": null, "name": "キョウエイナン", "horse_num": "8", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 8, "split": null, "name": "サマーグリーン", "horse_num": "9", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 9, "split": null, "name": "ゼフィール", "horse_num": "10", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 10, "split": null, "name": "マグノリアキッス", "horse_num": "11", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 11, "split": null, "name": "シスタリーララ", "horse_num": "12", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 12, "split": null, "name": "パラダイスイエロー", "horse_num": "13", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 13, "split": null, "name": "ジュールウールー", "horse_num": "14", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 14, "split": null, "name": "ブリリアントアイズ", "horse_num": "15", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}, {"idx": 15, "split": null, "name": "ジョアサクリー", "horse_num": "16", "near_n": 0, "near_rec": "0-0-0-0", "near_place": 0, "far_rec": "0-0-0-0", "near_score": null, "base_score": null, "delta": null, "mark": ""}];
+const APT_DEF = 'CV 9.6±0.5・含水率 11.8±2.0%';
 const TX = 9.6;
 const TY = 11.8;
 const LINE_X = 9.5;
@@ -352,6 +372,21 @@ function buildPanel(){
   const panel=document.getElementById('panel');
   const RANKS=['S','A','B','C','D'];
   let html='';
+  html+=`<div class="apt"><h2>当日の馬場に近い条件での成績</h2><div class="def">同じ馬場（芝）の過去走のうち ${APT_DEF} の走を集計</div>`;
+  html+=`<table><tr><th>適性</th><th>馬</th><th>近い条件</th><th>着順率</th><th>普段比</th><th>それ以外</th></tr>`;
+  APT.forEach(a=>{
+    const mk=a.mark==='◎'?'<span class="mk-good">◎</span>':a.mark==='△'?'<span class="mk-bad">△</span>':'';
+    const sc=a.near_score===null?'<span class="muted">—</span>':a.near_score+'%';
+    const dl=a.delta===null?'<span class="muted">—</span>':(a.delta>0?`<span class="up">+${a.delta}</span>`:a.delta<0?`<span class="down">${a.delta}</span>`:'±0');
+    const nr=a.near_n?a.near_rec:'<span class="muted">なし</span>';
+    const star=a.split&&a.split.today_strong?'<span class="mk-good">★</span>':'';
+    html+=`<tr class="row" data-idx="${a.idx}"><td>${star}${mk}</td><td class="name">${a.horse_num?a.horse_num+' ':''}${a.name}</td><td>${nr}</td><td>${sc}</td><td>${dl}</td><td>${a.far_rec}</td></tr>`;
+    if(a.split){
+      const s=a.split;
+      html+=`<tr class="row split" data-idx="${a.idx}"><td></td><td colspan="5" class="${s.today_strong?'up':''}">${s.text}で好走 ${s.strong_rec} ／ それ以外 ${s.weak_rec}${s.today_strong?'（今日は該当）':'（今日は非該当）'}</td></tr>`;
+    }
+  });
+  html+=`</table><div class="note">成績は 1着-2着-3着-着外。着順率は1着=100%・最下位=0%で、走数が少ないときはその馬の平均に寄せて補正。普段比は「それ以外」の走との差（ポイント）。◎/△は近い条件2走以上で差が±15以上。★は成績がはっきり分かれる境目があり、今日がその得意側の馬。行をタップで散布図に表示。</div></div>`;
   HORSES.forEach((h,i)=>{
     const cnt=h.races.length;
     html+=`<button class="horse-btn" id="btn-${i}"><span class="dot" style="background:${horseColors[i]}"></span><span class="horse-num">${h.horse_num}</span>${h.name}<span class="count">${cnt>0?cnt+'走':'データなし'}</span></button>`;
@@ -361,6 +396,9 @@ function buildPanel(){
     html+=`<div class="horse-detail" id="detail-${i}"><div class="race-card">${h.races.map((r,ri)=>{const inIdeal=Math.abs(r.cushion-TX)<=0.2&&Math.abs(r.moisture-TY)<=1.5;const rrKey=h.name+'_'+ri;return`<div class="race-item ${inIdeal?'ideal':''}" data-horse="${i}" data-ri="${ri}"><div class="date">${r.date} ${r.venue}</div><div class="rname">${r.race_name}</div><div class="cond">${r.surface}${r.distance}m ${r.distance===TDIST?'(同)':r.distance>TDIST?'(短)':'(延)'}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="font-size:9px;color:#94a3b8">CV${r.cushion} / ${r.moisture}%</span><span style="font-size:9px;color:#64748b;text-align:right">${r.winner?`${r.winner}${r.time_diff?'('+r.time_diff+')':''} `:''}<span class="result" style="color:${COLORS[r.cat]}">${r.result!==null?r.result+'着':'取消'}</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="font-size:9px;color:#64748b">${r.num_horses?r.num_horses+'頭':''}${r.passage?'　'+r.passage:''}</span><div class="race-mark-row" data-rrkey="${rrKey}"><button class="race-mark-btn" data-mark="○">○</button><button class="race-mark-btn" data-mark="▲">▲</button><button class="race-mark-btn" data-mark="×">×</button></div></div>${r.agari?`<div style="font-size:9px;color:#64748b;margin-top:1px">${r.agari}</div>`:''}</div>`}).join('')}</div></div>`;
   });
   panel.innerHTML=html;
+  document.querySelectorAll('.apt tr.row').forEach(tr=>tr.addEventListener('click',()=>{
+    const b=document.getElementById('btn-'+tr.dataset.idx); if(b){b.click();b.scrollIntoView({behavior:'smooth',block:'center'});}
+  }));
   HORSES.forEach((h,i)=>{document.getElementById('btn-'+i).addEventListener('click',()=>{
     const detail=document.getElementById('detail-'+i);
     if(selectedHorses.has(h.name)){selectedHorses.delete(h.name);detail.classList.remove('show');document.getElementById('btn-'+i).classList.remove('selected');}
