@@ -103,6 +103,17 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 .race-item .rname { color: #1e293b; font-weight: 700; font-size: 10px; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .race-item .result { font-size: 13px; font-weight: 900; }
 .race-item .cond { color: #64748b; font-weight: 700; }
+.tabs { display:flex; gap:4px; padding:6px 12px 0; background:#fff; border-bottom:1px solid #e2e8f0; flex-shrink:0; }
+.tab-btn { flex:1; padding:8px 4px; font-size:12px; font-weight:800; color:#64748b; background:none; border:none;
+  border-bottom:3px solid transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.tab-btn.on { color:#1e293b; border-bottom-color:#f59e0b; }
+.tab-view { display:none; flex:1; overflow:hidden; flex-direction:column; }
+.tab-view.on { display:flex; }
+.tab-view.scroll { overflow-y:auto; background:#f8fafc; }
+.tabbody { max-width:720px; width:100%; margin:0 auto; padding:10px 8px 80px; }
+.apt .sub { font-size:9px; color:#94a3b8; font-weight:400; }
+.apt .verdict { font-size:12px; margin-top:8px; padding:8px 10px; background:#fffbeb; border-radius:8px; }
+.apt .verdict.muted { background:#f8fafc; color:#94a3b8; }
 .legend {
   display: flex; gap: 12px; padding: 8px 16px; font-size: 10px;
   font-weight: 700; color: #94a3b8; border-top: 1px solid #e2e8f0; flex-wrap: wrap;
@@ -128,6 +139,12 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
     <span style="color:#94a3b8">12/20 阪神</span>
   </div>
 </div>
+<div class="tabs">
+  <button class="tab-btn on" data-tab="t-cushion">クッション値</button>
+  <button class="tab-btn" data-tab="t-corner">4角位置</button>
+  <button class="tab-btn" data-tab="t-bias">馬場傾向</button>
+</div>
+<div class="tab-view on" id="t-cushion">
 <div class="main">
   <div class="chart-area"><canvas id="chart"></canvas><div class="tooltip" id="tooltip"></div></div>
   <div class="panel" id="panel"></div>
@@ -137,6 +154,41 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
   <span><span class="dot" style="background:#2563eb"></span> 他距離芝</span>
   <span><span class="dot" style="background:#94a3b8"></span> ダート</span>
   <span>○ 3着以内 / × 4着以下</span>
+</div>
+</div>
+<div class="tab-view scroll" id="t-corner">
+<div class="tabbody"><div class="apt"><h2>4角の位置と成績</h2>
+<div class="def">同じ馬場（芝）の過去走で、4角で前・中・後（頭数を3等分）のどこにいたときの成績か</div>
+<table><tr><th>好走</th><th>馬</th><th>脚質</th><th>前</th><th>中</th><th>後</th></tr>
+<tr class="row" data-idx="0"><td></td><td class="name">1 アシャカブラーヴ</td><td>先行</td><td>0-0-0-2</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="2"><td></td><td class="name">3 ルーメンルーナエ</td><td>先行</td><td>0-1-0-1</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="5"><td></td><td class="name">6 ブレイズベイ</td><td>先行</td><td>0-0-0-1</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="7"><td></td><td class="name">8 トロフィーズ</td><td>先行</td><td>0-0-1-1</td><td>0-0-0-1</td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="8"><td></td><td class="name">9 アスクゴクジョウ</td><td>先行</td><td>0-2-0-0</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="10"><td></td><td class="name">11 コスモクラウン</td><td>先行</td><td>0-0-0-2</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="14"><td></td><td class="name">15 コジアン</td><td>先行</td><td>0-0-1-2</td><td>0-0-1-1</td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="17"><td></td><td class="name">18 マーガライト</td><td>先行</td><td>0-0-0-1</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="1"><td></td><td class="name">2 トルネードサンダー</td><td>中団</td><td>0-0-0-2</td><td>0-0-0-1</td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="12"><td></td><td class="name">13 エドッコ</td><td>中団</td><td><span class=muted>—</span></td><td>0-0-0-1</td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="13"><td></td><td class="name">14 タワーウマザンマイ</td><td>中団</td><td>0-0-0-1</td><td>0-0-0-2</td><td><span class=muted>—</span></td></tr>
+<tr class="row" data-idx="3"><td></td><td class="name">4 ナムラファロス</td><td>後方</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="6"><td></td><td class="name">7 サーモダイナミクス</td><td>後方</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="9"><td></td><td class="name">10 テンハッピー</td><td>後方</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="11"><td></td><td class="name">12 セイウンランウェイ</td><td>後方</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td>0-0-0-3</td></tr>
+<tr class="row" data-idx="15"><td></td><td class="name">16 クリノアペイロン</td><td>後方</td><td><span class=muted>—</span></td><td>0-0-1-0</td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="16"><td></td><td class="name">17 ダヌラーサナ</td><td>後方</td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="4"><td></td><td class="name">5 ナックカナロア</td><td><span class="muted">—</span></td><td><span class=muted>—</span></td><td><span class=muted>—</span></td><td><span class=muted>—</span></td></tr>
+</table><div class="note">成績は 1着-2着-3着-着外。脚質は4角位置の中央値。●は、その馬の中で特に成績が良い位置がある馬（2走以上）。4角で前にいる馬はもともと好走しやすく（平均複勝率 前35%・後7%）、強い馬はどこからでも好走するため、位置の有利さと馬の格を差し引いて判定。4角の位置はレース後に決まるもので、今日その位置を取れるかは展開次第。</div></div></div>
+</div>
+<div class="tab-view scroll" id="t-bias">
+<div class="tabbody"><div class="apt"><h2>この馬場で4角どの位置の馬が来ているか</h2>
+<div class="def">阪神芝のレース（着順データ 2026/03/08〜）。「近い馬場」は CV 9.0±0.5・含水率 12.7±2.0% の日</div>
+<table><tr><th>馬場</th><th>4角 前</th><th>中</th><th>後</th></tr>
+<tr><td class="name">近い馬場<span class="sub"> 95R</span></td><td>34%<span class="sub"> (164/480)</span></td><td>26%<span class="sub"> (93/354)</span></td><td>9%<span class="sub"> (29/336)</span></td></tr>
+<tr><td class="name">全体<span class="sub"> 175R</span></td><td>35%<span class="sub"> (314/901)</span></td><td>23%<span class="sub"> (157/672)</span></td><td>9%<span class="sub"> (55/612)</span></td></tr>
+</table>
+<div class="verdict">近い馬場でも位置取りの有利不利は普段と大きく変わらない</div>
+<div class="note">数字は4角でその位置にいた馬の複勝率（3着以内に入った割合）。前・中・後は頭数を3等分。4角の「前」の馬はもともと複勝率が高いので、全体との差で見る。</div></div></div>
 </div>
 <!-- AI読み取り用 構造化データ（Gemini/ChatGPT対応） -->
 <script type="application/json" id="race-data">
@@ -961,7 +1013,7 @@ function buildPanel(){
     html+=`<div class="horse-detail" id="detail-${i}"><div class="race-card">${h.races.map((r,ri)=>{const inIdeal=Math.abs(r.cushion-TX)<=0.2&&Math.abs(r.moisture-TY)<=1.5;const rrKey=h.name+'_'+ri;return`<div class="race-item ${inIdeal?'ideal':''}" data-horse="${i}" data-ri="${ri}"><div class="date">${r.date} ${r.venue}</div><div class="rname">${r.race_name}</div><div class="cond">${r.surface}${r.distance}m ${r.distance===TDIST?'(同)':r.distance>TDIST?'(短)':'(延)'}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="font-size:9px;color:#94a3b8">CV${r.cushion} / ${r.moisture}%</span><span style="font-size:9px;color:#64748b;text-align:right">${r.winner?`${r.winner}${r.time_diff?'('+r.time_diff+')':''} `:''}<span class="result" style="color:${COLORS[r.cat]}">${r.result!==null?r.result+'着':'取消'}</span></span></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px"><span style="font-size:9px;color:#64748b">${r.num_horses?r.num_horses+'頭':''}${r.passage?'　'+r.passage:''}</span><div class="race-mark-row" data-rrkey="${rrKey}"><button class="race-mark-btn" data-mark="○">○</button><button class="race-mark-btn" data-mark="▲">▲</button><button class="race-mark-btn" data-mark="×">×</button></div></div>${r.agari?`<div style="font-size:9px;color:#64748b;margin-top:1px">${r.agari}</div>`:''}</div>`}).join('')}</div></div>`;
   });
   panel.innerHTML=html;
-  document.querySelectorAll('.apt tr.row').forEach(tr=>tr.addEventListener('click',()=>{
+  document.querySelectorAll('#panel .apt tr.row').forEach(tr=>tr.addEventListener('click',()=>{
     const b=document.getElementById('btn-'+tr.dataset.idx); if(b){b.click();b.scrollIntoView({behavior:'smooth',block:'center'});}
   }));
   HORSES.forEach((h,i)=>{document.getElementById('btn-'+i).addEventListener('click',()=>{
@@ -1036,6 +1088,17 @@ canvas.addEventListener('touchstart',(e)=>{const t=e.touches[0];const rect=canva
 canvas.addEventListener('touchmove',(e)=>{const t=e.touches[0];const rect=canvas.getBoundingClientRect();showTooltipAt(t.clientX-rect.left,t.clientY-rect.top,t.clientX,t.clientY);},{passive:true});
 canvas.addEventListener('touchend',()=>{if(touchTimer)clearTimeout(touchTimer);touchTimer=setTimeout(()=>tooltipEl.classList.remove('show'),2000);});
 canvas.addEventListener('click',(e)=>{const rect=canvas.getBoundingClientRect();showTooltipAt(e.clientX-rect.left,e.clientY-rect.top,e.clientX,e.clientY);});
+document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function showTab(id){
+  document.querySelectorAll('.tab-btn').forEach(x=>x.classList.toggle('on',x.dataset.tab===id));
+  document.querySelectorAll('.tab-view').forEach(x=>x.classList.toggle('on',x.id===id));
+  if(id==='t-cushion') resize();
+}
+document.querySelectorAll('#t-corner tr.row').forEach(tr=>tr.addEventListener('click',()=>{
+  showTab('t-cushion');
+  const b=document.getElementById('btn-'+tr.dataset.idx);
+  if(b){ if(!b.classList.contains('selected')) b.click(); b.scrollIntoView({behavior:'smooth',block:'center'}); }
+}));
 window.addEventListener('resize',resize); buildPanel(); updateRatings(); updateRaceMarks(); resize();
 </script>
 </body></html>
