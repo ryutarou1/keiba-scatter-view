@@ -3,25 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>11/29 クッション値×含水率 散布図</title>
+<title>クッション値×含水率 散布図</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:-apple-system,BlinkMacSystemFont,'Noto Sans JP',sans-serif; background:#f8fafc; color:#1e293b; padding:16px; }
 h1 { font-size:20px; font-weight:900; margin-bottom:4px; }
 .sub { font-size:12px; color:#64748b; margin-bottom:16px; }
-.venue { margin-bottom:20px; }
-.venue h2 { font-size:15px; font-weight:800; padding:10px 14px; background:#1e293b; color:#fff; border-radius:10px 10px 0 0; }
+.date-section { margin-bottom:20px; }
+.date-header { font-size:15px; font-weight:800; padding:12px 14px; background:#1e293b; color:#fff; border-radius:10px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+.date-header.open { border-radius:10px 10px 0 0; }
+.date-header .toggle { font-size:12px; transition:transform 0.2s; }
+.date-header.open .toggle { transform:rotate(180deg); }
+.race-list { display:none; }
+.race-list.open { display:block; }
+.venue-section { margin:0; }
+.venue-header { font-size:13px; font-weight:800; padding:10px 14px; background:#334155; color:#fff; cursor:pointer; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #475569; }
+.venue-header.open { background:#475569; }
+.venue-header .venue-info { font-size:10px; font-weight:600; color:#94a3b8; margin-left:8px; }
+.venue-header .toggle { font-size:10px; transition:transform 0.2s; }
+.venue-header.open .toggle { transform:rotate(180deg); }
+.venue-races { display:none; }
+.venue-races.open { display:block; }
 a { display:block; padding:14px 16px; border-bottom:1px solid #e2e8f0; background:#fff; color:#1e293b; text-decoration:none; font-size:15px; font-weight:700; }
 a:last-child { border-radius:0 0 10px 10px; }
 a:active { background:#f1f5f9; }
-.meta { font-size:11px; color:#94a3b8; font-weight:600; }
 a .arrow { float:right; color:#94a3b8; }
 </style>
 </head>
 <body>
-<h1>11/29 クッション値×含水率</h1>
-<div class="sub">散布図一覧 ─ タップで各レースの散布図を表示</div>
-<div class="venue"><h2>東京　CV=9.6 芝12.4% ダ5.9%</h2>
-<a href="scatter_20261129_東京12R_ジャパンC_芝2400m.html">12R ジャパンC 芝2400m <span class="meta">18頭 207pts</span><span class="arrow">→</span></a>
-</div>
+<h1>クッション値×含水率 散布図</h1>
+<div class="sub">日付別一覧 ─ 日付をタップでレース表示</div>
+<div class="date-section"><div class="date-header open" onclick="toggleDate(this)">2026/12/20（35R）<span class="toggle">▼</span></div>
+<div class="race-list open">
+<div class="venue-section"><div class="venue-header open" onclick="toggleVenue(this)">中山<span class="venue-info">CV=9.7 芝11.1% ダ9.2%</span><span class="toggle">▼</span></div>
+<div class="venue-races open">
+<a href="scatter_20261220_中山01R_2歳未勝利_ダ1200m.html">01R 2歳未勝利 ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山02R_2歳未勝利_ダ1800m.html">02R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山03R_2歳未勝利_芝1800m.html">03R 2歳未勝利 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山05R_2歳新馬_芝1600m.html">05R 2歳新馬 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山06R_2歳新馬_ダ1200m.html">06R 2歳新馬 ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山07R_2歳未勝利_芝1600m.html">07R 2歳未勝利 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山08R_3歳以上1勝クラス_ダ1800m.html">08R 3歳以上1勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山09R_チバテレ杯_芝2000m.html">09R チバテレ杯 芝2000m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山10R_北総S_ダ1800m.html">10R 北総S ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山11R_ディセンバー_芝1800m.html">11R ディセンバー 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中山12R_3歳以上2勝クラス_芝1600m.html">12R 3歳以上2勝クラス 芝1600m<span class="arrow">→</span></a>
+</div></div>
+<div class="venue-section"><div class="venue-header open" onclick="toggleVenue(this)">阪神<span class="venue-info">CV=9.0 芝12.7% ダ7.4%</span><span class="toggle">▼</span></div>
+<div class="venue-races open">
+<a href="scatter_20261220_阪神01R_2歳未勝利_ダ1800m.html">01R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神02R_2歳未勝利_ダ1200m.html">02R 2歳未勝利 ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神03R_2歳未勝利_芝1600m.html">03R 2歳未勝利 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神04R_2歳未勝利_ダ1800m.html">04R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神05R_2歳新馬_芝1800m.html">05R 2歳新馬 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神06R_2歳新馬_芝1200m.html">06R 2歳新馬 芝1200m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神07R_3歳以上1勝クラス_芝2200m.html">07R 3歳以上1勝クラス 芝2200m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神08R_3歳以上2勝クラス_ダ1800m.html">08R 3歳以上2勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神09R_御影S_ダ1400m.html">09R 御影S ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神10R_ベテルギウス_ダ1800m.html">10R ベテルギウス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神11R_朝日杯FS_芝1600m.html">11R 朝日杯FS 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261220_阪神12R_六甲アイラS_芝1400m.html">12R 六甲アイラS 芝1400m<span class="arrow">→</span></a>
+</div></div>
+<div class="venue-section"><div class="venue-header open" onclick="toggleVenue(this)">中京<span class="venue-info">CV=10.1 芝12.9% ダ6.1%</span><span class="toggle">▼</span></div>
+<div class="venue-races open">
+<a href="scatter_20261220_中京01R_2歳未勝利_ダ1800m.html">01R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京02R_3歳以上1勝クラス_ダ1400m.html">02R 3歳以上1勝クラス ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京03R_3歳以上1勝クラス_ダ1900m.html">03R 3歳以上1勝クラス ダ1900m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京04R_2歳未勝利_芝1400m.html">04R 2歳未勝利 芝1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京05R_2歳新馬_芝1400m.html">05R 2歳新馬 芝1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京06R_3歳以上1勝クラス_ダ1800m.html">06R 3歳以上1勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京07R_3歳以上1勝クラス_ダ1400m.html">07R 3歳以上1勝クラス ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京08R_3歳以上1勝クラス_芝1600m.html">08R 3歳以上1勝クラス 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京09R_寒椿賞_ダ1400m.html">09R 寒椿賞 ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京10R_名古屋日刊S_芝2000m.html">10R 名古屋日刊S 芝2000m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京11R_コールドS_ダ1400m.html">11R コールドS ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261220_中京12R_尾張特別_芝1400m.html">12R 尾張特別 芝1400m<span class="arrow">→</span></a>
+</div></div>
+</div></div>
+<div class="date-section"><div class="date-header" onclick="toggleDate(this)">2026/12/19（35R）<span class="toggle">▼</span></div>
+<div class="race-list">
+<div class="venue-section"><div class="venue-header" onclick="toggleVenue(this)">中山<span class="venue-info">CV=9.6 芝11.8% ダ10.6%</span><span class="toggle">▼</span></div>
+<div class="venue-races">
+<a href="scatter_20261219_中山01R_2歳未勝利_ダ1200m.html">01R 2歳未勝利 ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山02R_2歳未勝利_ダ1800m.html">02R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山03R_2歳未勝利_芝1800m.html">03R 2歳未勝利 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山04R_2歳新馬_ダ1800m.html">04R 2歳新馬 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山05R_2歳新馬_芝2000m.html">05R 2歳新馬 芝2000m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山06R_2歳新馬_芝1800m.html">06R 2歳新馬 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山07R_2歳未勝利_ダ1800m.html">07R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山08R_3歳以上1勝クラス_ダ1200m.html">08R 3歳以上1勝クラス ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山09R_ひいらぎ賞_芝1600m.html">09R ひいらぎ賞 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山10R_香取特別_ダ2400m.html">10R 香取特別 ダ2400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山11R_ターコイズS_芝1600m.html">11R ターコイズS 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中山12R_3歳以上2勝クラス_ダ1200m.html">12R 3歳以上2勝クラス ダ1200m<span class="arrow">→</span></a>
+</div></div>
+<div class="venue-section"><div class="venue-header" onclick="toggleVenue(this)">阪神<span class="venue-info">CV=9.0 芝14.0% ダ9.8%</span><span class="toggle">▼</span></div>
+<div class="venue-races">
+<a href="scatter_20261219_阪神01R_2歳未勝利_ダ1400m.html">01R 2歳未勝利 ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神02R_2歳未勝利_芝1200m.html">02R 2歳未勝利 芝1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神03R_2歳未勝利_ダ1800m.html">03R 2歳未勝利 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神05R_2歳新馬_芝1600m.html">05R 2歳新馬 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神06R_2歳新馬_ダ1800m.html">06R 2歳新馬 ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神07R_2歳未勝利_芝1800m.html">07R 2歳未勝利 芝1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神08R_3歳以上1勝クラス_ダ1800m.html">08R 3歳以上1勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神09R_ポインセチア_ダ1800m.html">09R ポインセチア ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神10R_境港特別_芝2400m.html">10R 境港特別 芝2400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神11R_タンザナイト_芝1200m.html">11R タンザナイト 芝1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_阪神12R_3歳以上2勝クラス_芝1200m.html">12R 3歳以上2勝クラス 芝1200m<span class="arrow">→</span></a>
+</div></div>
+<div class="venue-section"><div class="venue-header" onclick="toggleVenue(this)">中京<span class="venue-info">CV=9.8 芝13.7% ダ8.9%</span><span class="toggle">▼</span></div>
+<div class="venue-races">
+<a href="scatter_20261219_中京01R_2歳未勝利_ダ1400m.html">01R 2歳未勝利 ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京02R_3歳以上1勝クラス_ダ1800m.html">02R 3歳以上1勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京03R_3歳以上1勝クラス_ダ1200m.html">03R 3歳以上1勝クラス ダ1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京04R_2歳未勝利_芝1600m.html">04R 2歳未勝利 芝1600m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京05R_2歳新馬_ダ1400m.html">05R 2歳新馬 ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京06R_2歳未勝利_芝2000m.html">06R 2歳未勝利 芝2000m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京07R_3歳以上1勝クラス_ダ1800m.html">07R 3歳以上1勝クラス ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京08R_YJSF名1_芝2000m.html">08R YJSF名1 芝2000m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京09R_クリスマスロ_芝1200m.html">09R クリスマスロ 芝1200m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京10R_YJSF名2_ダ1400m.html">10R YJSF名2 ダ1400m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京11R_尾頭橋S_ダ1800m.html">11R 尾頭橋S ダ1800m<span class="arrow">→</span></a>
+<a href="scatter_20261219_中京12R_3歳以上1勝クラス_芝1400m.html">12R 3歳以上1勝クラス 芝1400m<span class="arrow">→</span></a>
+</div></div>
+</div></div>
+<div class="date-section"><div class="date-header" onclick="toggleDate(this)">2026/11/29（1R）<span class="toggle">▼</span></div>
+<div class="race-list">
+<div class="venue-section"><div class="venue-header" onclick="toggleVenue(this)">東京<span class="venue-info">CV=9.6 芝12.4% ダ5.9%</span><span class="toggle">▼</span></div>
+<div class="venue-races">
+<a href="scatter_20261129_東京12R_ジャパンC_芝2400m.html">12R ジャパンC 芝2400m<span class="arrow">→</span></a>
+</div></div>
+</div></div>
+<script>
+function toggleDate(el){
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+function toggleVenue(el){
+  el.classList.toggle('open');
+  el.nextElementSibling.classList.toggle('open');
+}
+</script>
 </body></html>
