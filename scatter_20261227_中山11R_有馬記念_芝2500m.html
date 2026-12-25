@@ -104,7 +104,7 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 .race-item .result { font-size: 13px; font-weight: 900; }
 .race-item .cond { color: #64748b; font-weight: 700; }
 .tabs { display:flex; gap:4px; padding:6px 12px 0; background:#fff; border-bottom:1px solid #e2e8f0; flex-shrink:0; }
-.tab-btn { flex:1; padding:8px 4px; font-size:12px; font-weight:800; color:#64748b; background:none; border:none;
+.tab-btn { flex:1; padding:8px 2px; font-size:11px; white-space:nowrap; font-weight:800; color:#64748b; background:none; border:none;
   border-bottom:3px solid transparent; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .tab-btn.on { color:#1e293b; border-bottom-color:#f59e0b; }
 .tab-view { display:none; flex:1; overflow:hidden; flex-direction:column; }
@@ -141,10 +141,12 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
   </div>
 </div>
 <div class="tabs">
-  <button class="tab-btn on" data-tab="t-cushion">クッション値</button>
-  <button class="tab-btn" data-tab="t-corner">4角位置</button>
-  <button class="tab-btn" data-tab="t-bias">馬場傾向</button>
+  <button class="tab-btn on" data-tab="t-cushion">クッション</button>
+  <button class="tab-btn" data-tab="t-corner">4角</button>
+  <button class="tab-btn" data-tab="t-bias">馬場</button>
   <button class="tab-btn" data-tab="t-gate">枠順</button>
+  <button class="tab-btn" data-tab="t-course">コース</button>
+  <button class="tab-btn" data-tab="t-jockey">騎手</button>
 </div>
 <div class="tab-view on" id="t-cushion">
 <div class="main">
@@ -188,8 +190,8 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 <div class="tabbody"><div class="apt"><h2>この馬場で4角どの位置の馬が来ているか</h2>
 <div class="def">中山芝のレース（着順データ 2026/03/08〜）。「近い馬場」は CV 9.7±0.5・含水率 11.1±2.0% の日</div>
 <table><tr><th>馬場</th><th>4角 前</th><th>中</th><th>後</th></tr>
-<tr><td class="name">近い馬場<span class="sub"> 143R</span></td><td>36%<span class="sub"> (300/836)</span></td><td>17%<span class="sub"> (110/640)</span></td><td>4%<span class="sub"> (20/556)</span></td></tr>
-<tr><td class="name">全体<span class="sub"> 255R</span></td><td>38%<span class="sub"> (558/1457)</span></td><td>16%<span class="sub"> (181/1098)</span></td><td>3%<span class="sub"> (27/990)</span></td></tr>
+<tr><td class="name">近い馬場<span class="sub"> 153R</span></td><td>36%<span class="sub"> (320/890)</span></td><td>17%<span class="sub"> (117/681)</span></td><td>4%<span class="sub"> (23/595)</span></td></tr>
+<tr><td class="name">全体<span class="sub"> 293R</span></td><td>38%<span class="sub"> (641/1684)</span></td><td>16%<span class="sub"> (205/1264)</span></td><td>3%<span class="sub"> (34/1144)</span></td></tr>
 </table>
 <div class="verdict">近い馬場でも位置取りの有利不利は普段と大きく変わらない</div>
 <div class="note">数字は4角でその位置にいた馬の複勝率（3着以内に入った割合）。前・中・後は頭数を3等分。4角の「前」の馬はもともと複勝率が高いので、全体との差で見る。</div></div></div>
@@ -198,18 +200,19 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 <div class="tabbody"><div class="apt"><h2>このコースの枠の有利不利</h2>
 <div class="def">馬番を頭数で内・中・外に3等分したときの複勝率</div>
 <table><tr><th>コース</th><th>内</th><th>中</th><th>外</th></tr>
-<tr><td class="name">中山芝2500m<span class="sub"> 13R</span></td><td>31%<span class="sub"> (18/58)</span></td><td>23%<span class="sub"> (11/48)</span></td><td>18%<span class="sub"> (10/55)</span></td></tr>
-<tr><td class="name">中山芝 全距離<span class="sub"> 255R</span></td><td>25%<span class="sub"> (319/1289)</span></td><td>22%<span class="sub"> (246/1100)</span></td><td>17%<span class="sub"> (201/1156)</span></td></tr>
+<tr><td class="name">中山芝2500m<span class="sub"> 14R</span></td><td>31%<span class="sub"> (19/62)</span></td><td>23%<span class="sub"> (12/52)</span></td><td>19%<span class="sub"> (11/59)</span></td></tr>
+<tr><td class="name">中山芝 全距離<span class="sub"> 293R</span></td><td>25%<span class="sub"> (372/1483)</span></td><td>22%<span class="sub"> (281/1274)</span></td><td>17%<span class="sub"> (227/1335)</span></td></tr>
 </table>
 <div class="verdict">全距離では<b>内が有利</b>（内25% / 外17%）</div>
 </div>
 <div class="apt" style="margin-top:10px"><h2>脚質×枠の有利不利</h2>
 <div class="def">中山芝・10頭以上。オッズと頭数から見込まれる複勝率との差（ポイント）</div>
 <table><tr><th>脚質</th><th>内</th><th>中</th><th>外</th></tr>
-<tr><td class="name">先行</td><td class="">+5.5<span class="sub"> ±5.7</span></td><td class="">+6.6<span class="sub"> ±6.6</span></td><td class="">-3.2<span class="sub"> ±5.0</span></td></tr>
-<tr><td class="name">中団</td><td class="">+1.6<span class="sub"> ±5.0</span></td><td class="">-2.9<span class="sub"> ±4.6</span></td><td class="down">-6.3<span class="sub"> ±4.3</span></td></tr>
-<tr><td class="name">後方</td><td class="">+1.2<span class="sub"> ±5.6</span></td><td class="">-4.1<span class="sub"> ±4.8</span></td><td class="">-0.5<span class="sub"> ±5.4</span></td></tr>
+<tr><td class="name">先行</td><td class="up">+6.0<span class="sub"> ±5.1</span></td><td class="">+4.4<span class="sub"> ±5.5</span></td><td class="">-1.9<span class="sub"> ±4.6</span></td></tr>
+<tr><td class="name">中団</td><td class="">+1.9<span class="sub"> ±4.6</span></td><td class="">-3.4<span class="sub"> ±4.0</span></td><td class="down">-6.3<span class="sub"> ±3.8</span></td></tr>
+<tr><td class="name">後方</td><td class="">+2.7<span class="sub"> ±4.8</span></td><td class="">-2.7<span class="sub"> ±4.3</span></td><td class="">-3.1<span class="sub"> ±4.3</span></td></tr>
 </table>
+<div class="verdict"><b>先行×内枠は有利</b>：1 クロワデュノール、3 エコロディノス、4 アドマイヤテラ</div>
 <div class="verdict"><b>中団×外枠は不利</b>：12 ヘデントール、15 バステール</div>
 <div class="note">色付きは誤差（±）を超えた差。9つの組み合わせを見ているので、たまたま超えることもある。消す理由ではなく、少し評価を上げ下げする程度に。脚質は過去走の4角位置の平均（2走以上）。</div></div>
 <div class="apt" style="margin-top:10px"><h2>今日の枠が気になる馬（有馬記念の調査メモ）</h2><div class="def">芝の全戦績（海外を含む）を枠別に見たもの。どれも偶然で説明できる範囲で、苦手と確定した馬はいない</div><div class="verdict"><b>2 ダノンデサイル（内）</b><br>内 1-0-3-4 ／ 中・外 5-0-3-0。着外4回はすべて内枠。ただし2回は2歳時、1回は6頭立ての海外戦。菊花賞は8番手から15番手まで下がっており、映像で確認する価値がある（偶然の確率 約16%）</div><div class="verdict"><b>6 ヴェルテンベルク（内）</b><br>内 0-1-1-6 ／ 中・外 4-4-2-12。内枠では後方のまま届かない負けが目立つ（約23%）</div><div class="verdict"><b>10 マスカレードボール（中）</b><br>中 2-0-0-2 ／ 内・外 2-3-1-2。根拠は着外2回だけで、1回は9頭立ての海外戦。重視しない（約4%。16頭調べれば1頭は出る数字）</div></div>
@@ -230,7 +233,51 @@ canvas { display: block; width: 100% !important; height: 100% !important; touch-
 <tr class="row" data-idx="13"><td>外</td><td class="name">14 ジュウリョクピエロ</td><td>後方</td><td class="">1-0-0-0</td><td class="">0-0-0-1</td><td class="today">2-0-0-0</td></tr>
 <tr class="row" data-idx="14"><td>外</td><td class="name">15 バステール</td><td>中団</td><td class="">0-1-1-0</td><td class="">1-1-0-1</td><td class="today">1-0-0-1</td></tr>
 <tr class="row" data-idx="15"><td>外</td><td class="name">16 ゴリアット</td><td>先行</td><td class="">7-2-1-5</td><td class="">2-2-1-2</td><td class="today">1-0-0-1</td></tr>
-</table><div class="note">成績は 1着-2着-3着-着外。馬ごとの枠の得意不得意は、着順データ5,087走で調べたところ次走以降に続いていなかった（相関0.001）。そのため印は付けていない。コースの有利不利のほうを重視。</div></div></div>
+</table><div class="note">成績は 1着-2着-3着-着外。馬ごとの枠の得意不得意は、着順データで調べたところ次走以降にまったく続いていなかった（過去の差のうち次も残る割合 0%±2）。そのため印は付けていない。コースの有利不利のほうを重視。</div></div></div>
+</div>
+<div class="tab-view scroll" id="t-course">
+<div class="tabbody"><div class="apt"><h2>回り・競馬場の得意不得意</h2>
+<div class="def">芝の過去走（JRA）。今日は中山2500m・右回り。黄色が今日の条件</div>
+<table><tr><th>馬</th><th></th><th>右回り</th><th>左回り</th><th>中山</th></tr>
+<tr class="row" data-idx="0"><td class="name">1 クロワデュノール</td><td></td><td class="today"> 3-2-0-0</td><td class=""> 3-0-0-3</td><td class="today"> 1-1-0-0</td></tr>
+<tr class="row" data-idx="1"><td class="name">2 ダノンデサイル</td><td></td><td class="today"> 3-0-4-2</td><td class=""> 2-0-2-1</td><td class="today"> 2-0-2-0</td></tr>
+<tr class="row" data-idx="2"><td class="name">3 エコロディノス</td><td></td><td class="today"> 5-0-2-3</td><td class=""> 0-0-1-0</td><td class="today"> <span class="muted">—</span></td></tr>
+<tr class="row" data-idx="3"><td class="name">4 アドマイヤテラ</td><td></td><td class="today"> 4-1-2-5</td><td class=""> 2-0-0-0</td><td class="today"> 0-0-0-1</td></tr>
+<tr class="row" data-idx="4"><td class="name">5 ファミリータイム</td><td></td><td class="today"><span class="mk-bad">▲</span> 1-3-1-5</td><td class=""> 4-2-0-3</td><td class="today"> <span class="muted">—</span></td></tr>
+<tr class="row" data-idx="5"><td class="name">6 ヴェルテンベルク</td><td></td><td class="today"> 4-4-1-15</td><td class=""> 0-1-2-2</td><td class="today"><span class="mk-bad">▲</span> 0-0-0-2</td></tr>
+<tr class="row" data-idx="6"><td class="name">7 コスモキュランダ</td><td></td><td class="today"> 1-5-1-9</td><td class=""> 1-0-0-7</td><td class="today"><span class="mk-good">○</span> 1-5-1-4</td></tr>
+<tr class="row" data-idx="7"><td class="name">8 メイショウタバル</td><td></td><td class="today"> 5-1-0-5</td><td class=""> 1-0-0-3</td><td class="today"><span class="mk-bad">▲</span> 0-0-0-2</td></tr>
+<tr class="row" data-idx="8"><td class="name">9 スティンガーグラス</td><td></td><td class="today"> 4-0-0-3</td><td class=""> 2-2-0-1</td><td class="today"> 3-0-0-2</td></tr>
+<tr class="row" data-idx="9"><td class="name">10 マスカレードボール</td><td></td><td class="today"><span class="mk-bad">▲</span> 0-0-1-1</td><td class=""> 4-2-0-2</td><td class="today"><span class="mk-bad">▲</span> 0-0-1-1</td></tr>
+<tr class="row" data-idx="10"><td class="name">11 レガレイラ</td><td></td><td class="today"> 5-0-0-6</td><td class=""> 0-0-2-2</td><td class="today"> 3-0-0-3</td></tr>
+<tr class="row" data-idx="11"><td class="name">12 ヘデントール</td><td></td><td class="today"> 3-1-0-3</td><td class=""> 3-1-0-2</td><td class="today"> 2-0-0-0</td></tr>
+<tr class="row" data-idx="12"><td class="name">13 ロブチェン</td><td></td><td class="today"> 4-0-0-1</td><td class=""> 1-0-1-0</td><td class="today"><span class="mk-good">○</span> 2-0-0-0</td></tr>
+<tr class="row" data-idx="13"><td class="name">14 ジュウリョクピエロ</td><td></td><td class="today"> 2-0-0-1</td><td class=""> 1-0-0-0</td><td class="today"> <span class="muted">—</span></td></tr>
+<tr class="row" data-idx="14"><td class="name">15 バステール</td><td></td><td class="today"> 2-1-0-2</td><td class=""> 0-1-1-0</td><td class="today"><span class="mk-bad">▲</span> 1-0-0-2</td></tr>
+<tr class="row" data-idx="15"><td class="name">16 ゴリアット</td><td></td><td class="today"> <span class="muted">—</span></td><td class=""> 0-0-0-2</td><td class="today"> <span class="muted">—</span></td></tr>
+</table><div class="note">成績は 1着-2着-3着-着外。○は今日の条件での着順率が他より20ポイント以上良い馬、▲は悪い馬（各2走以上）。回り・競馬場の得意不得意は実在し、○の馬は次も平均5ポイントほど良い着順率だった。ただし過去の差のうち次も残るのは約7%と小さく、その分はすでにオッズに入っている（オッズ以上の上積みは確認できず）。</div></div></div>
+</div>
+<div class="tab-view scroll" id="t-jockey">
+<div class="tabbody"><div class="apt"><h2>騎手の成績</h2>
+<div class="def">芝での複勝率（着順データ 2025/07〜、当日より前）。コンビはこの馬に乗ったときの成績</div>
+<table><tr><th>騎手</th><th>馬</th><th>芝全体</th><th>中山</th><th>コンビ</th></tr>
+<tr class="row" data-idx="0"><td><b>Ｃ．デムーロ</b></td><td class="name">1 クロワデュノール</td><td>52%<span class="sub"> (164)</span></td><td> 100%<span class="sub"> (4)</span></td><td>0-0-0-2</td></tr>
+<tr class="row" data-idx="1"><td><b>戸崎 圭太</b></td><td class="name">2 ダノンデサイル</td><td>42%<span class="sub"> (637)</span></td><td> 39%<span class="sub"> (174)</span></td><td>3-0-4-1</td></tr>
+<tr class="row" data-idx="2"><td><b>田口 貫太</b></td><td class="name">3 エコロディノス</td><td>18%<span class="sub"> (506)</span></td><td> 33%<span class="sub"> (3)</span></td><td>1-0-0-0</td></tr>
+<tr class="row" data-idx="3"><td><b>岩田 康誠</b></td><td class="name">4 アドマイヤテラ</td><td>18%<span class="sub"> (373)</span></td><td> 21%<span class="sub"> (72)</span></td><td><span class=muted>初</span></td></tr>
+<tr class="row" data-idx="4"><td><b>菅原 明良</b></td><td class="name">5 ファミリータイム</td><td>24%<span class="sub"> (328)</span></td><td> 21%<span class="sub"> (97)</span></td><td>1-0-0-0</td></tr>
+<tr class="row" data-idx="5"><td><b>横山 典弘</b></td><td class="name">6 ヴェルテンベルク</td><td>26%<span class="sub"> (280)</span></td><td> 30%<span class="sub"> (50)</span></td><td>0-0-0-1</td></tr>
+<tr class="row" data-idx="6"><td><b>丹内 祐次</b></td><td class="name">7 コスモキュランダ</td><td>27%<span class="sub"> (797)</span></td><td><span class="mk-bad">▲</span> 21%<span class="sub"> (177)</span></td><td>1-2-0-7</td></tr>
+<tr class="row" data-idx="7"><td><b>武 豊</b></td><td class="name">8 メイショウタバル</td><td>34%<span class="sub"> (522)</span></td><td> 21%<span class="sub"> (29)</span></td><td>2-1-0-5</td></tr>
+<tr class="row" data-idx="8"><td><b>Ｔ．マーカンド</b></td><td class="name">9 スティンガーグラス</td><td>42%<span class="sub"> (127)</span></td><td> 52%<span class="sub"> (50)</span></td><td><span class=muted>初</span></td></tr>
+<tr class="row" data-idx="9"><td><b>Ｃ．ルメール</b></td><td class="name">10 マスカレードボール</td><td>63%<span class="sub"> (562)</span></td><td> 64%<span class="sub"> (124)</span></td><td>1-2-0-3</td></tr>
+<tr class="row" data-idx="10"><td><b>岩田 望来</b></td><td class="name">11 レガレイラ</td><td>40%<span class="sub"> (568)</span></td><td> 40%<span class="sub"> (40)</span></td><td>0-0-1-0</td></tr>
+<tr class="row" data-idx="11"><td><b>Ａ．プーシャン</b></td><td class="name">12 ヘデントール</td><td>26%<span class="sub"> (135)</span></td><td> 15%<span class="sub"> (40)</span></td><td><span class=muted>初</span></td></tr>
+<tr class="row" data-idx="12"><td><b>松山 弘平</b></td><td class="name">13 ロブチェン</td><td>38%<span class="sub"> (683)</span></td><td> 31%<span class="sub"> (29)</span></td><td>5-0-1-1</td></tr>
+<tr class="row" data-idx="13"><td><b>今村 聖奈</b></td><td class="name">14 ジュウリョクピエロ</td><td>18%<span class="sub"> (306)</span></td><td> 0%<span class="sub"> (12)</span></td><td>4-0-0-2</td></tr>
+<tr class="row" data-idx="14"><td><b>川田 将雅</b></td><td class="name">15 バステール</td><td>58%<span class="sub"> (452)</span></td><td> 31%<span class="sub"> (13)</span></td><td>1-1-1-2</td></tr>
+<tr class="row" data-idx="15"><td><b>Ｃ．スミヨン</b></td><td class="name">16 ゴリアット</td><td>67%<span class="sub"> (3)</span></td><td> <span class="muted">—</span></td><td>5-2-2-5</td></tr>
+</table><div class="note">カッコ内は騎乗数。○▲は中山での複勝率が他場と比べて誤差を超えて良い・悪い騎手（各20騎乗以上）。騎手の複勝率の高さは期間が変わっても続くが、良い馬に乗る影響も含む。競馬場ごとの得意不得意は弱くしか続かず、どちらもオッズ以上の上積みは確認できなかった。</div></div></div>
 </div>
 <!-- AI読み取り用 構造化データ（Gemini/ChatGPT対応） -->
 <script type="application/json" id="race-data">
@@ -3356,7 +3403,7 @@ function showTab(id){
   document.querySelectorAll('.tab-view').forEach(x=>x.classList.toggle('on',x.id===id));
   if(id==='t-cushion') resize();
 }
-document.querySelectorAll('#t-corner tr.row, #t-gate tr.row').forEach(tr=>tr.addEventListener('click',()=>{
+document.querySelectorAll('#t-corner tr.row, #t-gate tr.row, #t-course tr.row, #t-jockey tr.row').forEach(tr=>tr.addEventListener('click',()=>{
   showTab('t-cushion');
   const b=document.getElementById('btn-'+tr.dataset.idx);
   if(b){ if(!b.classList.contains('selected')) b.click(); b.scrollIntoView({behavior:'smooth',block:'center'}); }
